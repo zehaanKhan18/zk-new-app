@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZK AI — All-in-One Intelligent Workspace for Builders & Creators</title>
+  
+  <!-- Remix Icon CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  
+  <!-- KaTeX CDN for Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- External Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/video-ppt.css">
+  <link rel="stylesheet" href="css/web-builder.css">
+  <link rel="stylesheet" href="css/canva-studio.css">
+  <link rel="stylesheet" href="css/translator.css">
+  <link rel="stylesheet" href="css/data-sheet.css">
+  <link rel="stylesheet" href="css/hackathon.css">
+</head>
+<body>
+  <div id="app-container">
+
+    <!-- Header Bar -->
+    <header class="app-header">
+      <div class="brand-logo">
+        <div class="logo-icon"><i class="ri-sparkles-fill"></i></div>
+        <span>ZK <span class="gradient-text">AI</span></span>
+      </div>
+
+      <!-- Navigation Tabs (Desktop) -->
+      <nav class="nav-tabs">
+        <button class="tab-btn active" data-tab="web-builder">
+          <i class="ri-code-s-slash-line"></i> Web & Game Builder
+        </button>
+        <button class="tab-btn" data-tab="video-ppt">
+          <i class="ri-slideshow-3-line"></i> PPT & 3D Math Studio
+        </button>
+        <button class="tab-btn" data-tab="canva-studio">
+          <i class="ri-palette-line"></i> AI Canva Studio
+        </button>
+        <button class="tab-btn" data-tab="doc-studio">
+          <i class="ri-file-text-line"></i> PDF & Word Studio
+        </button>
+        <button class="tab-btn" data-tab="api-creator">
+          <i class="ri-plug-line"></i> API Creator
+        </button>
+        <button class="tab-btn" data-tab="translator">
+          <i class="ri-translate-2"></i> AI Translator
+        </button>
+        <button class="tab-btn" data-tab="data-sheet">
+          <i class="ri-table-line"></i> Data Sheet
+        </button>
+        <button class="tab-btn" data-tab="hackathon">
+          <i class="ri-trophy-line"></i> Hackathon & Deploy
+        </button>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="header-actions">
+        <button class="btn-icon" id="openai-settings-btn" title="OpenAI API Key & Settings">
+          <i class="ri-key-2-line"></i>
+        </button>
+        <button class="btn-icon" id="copilot-toggle-btn" title="Toggle ZK AI Assistant">
+          <i class="ri-robot-2-line"></i>
+        </button>
+        <button class="btn-primary" id="save-project-btn">
+          <i class="ri-save-3-line"></i> Save
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Studio Viewport -->
+    <main class="main-viewport">
+
+      <!-- PANEL 1: AI Web, Web App & Game Builder -->
+      <section class="studio-panel active" id="studio-web-builder">
+        <div class="builder-container">
+          
+          <!-- Builder Toolbar -->
+          <div class="builder-toolbar">
+            <div class="prompt-bar">
+              <i class="ri-terminal-window-line"></i>
+              <input type="text" id="builder-prompt-input" placeholder="Prompt web idea or game (e.g. Neon Racer Web Game, Cyberpunk SaaS Dashboard, AI Portfolio)">
+            </div>
+            <button class="btn-primary" id="builder-gen-btn">
+              <i class="ri-code-s-slash-line"></i> Generate App / Game
+            </button>
+            <div class="preset-dropdown-group">
+              <select id="builder-preset-select" class="lang-select-dropdown">
+                <option value="cyberpunk">⚡ Cyberpunk SaaS Site</option>
+                <option value="neon-racer">🎮 Neon Racer 2D Game</option>
+                <option value="space-defender">🚀 Space Defender Game</option>
+                <option value="geolocation">📍 Geolocation & Weather Map App</option>
+                <option value="ai-portfolio">✨ AI Developer Portfolio</option>
+              </select>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn-icon" id="builder-run-btn" title="Run Code in Sandbox"><i class="ri-play-circle-line"></i></button>
+              <button class="btn-icon" id="builder-export-html" title="Download HTML File"><i class="ri-download-2-line"></i></button>
+              <button class="btn-primary" id="builder-deploy-btn" style="background: var(--gradient-gold);">
+                <i class="ri-cloud-upload-line"></i> 1-Click Deploy
+              </button>
+            </div>
+          </div>
+
+          <!-- Split Pane Workspace -->
+          <div class="builder-workspace">
+            
+            <!-- Code Editor Pane -->
+            <div class="code-editor-pane">
+              <div class="pane-header">
+                <div class="file-tabs">
+                  <div class="file-tab active" data-file="html">index.html</div>
+                  <div class="file-tab" data-file="css">styles.css</div>
+                  <div class="file-tab" data-file="js">script.js</div>
+                </div>
+                <span><i class="ri-edit-line"></i> Live Editor</span>
+              </div>
+              <textarea class="code-textarea" id="code-textarea" spellcheck="false"></textarea>
+            </div>
+
+            <!-- Live Sandbox Preview Pane -->
+            <div class="preview-pane">
+              <div class="browser-mock-bar">
+                <div class="browser-dots">
+                  <span class="dot dot-red"></span>
+                  <span class="dot dot-yellow"></span>
+                  <span class="dot dot-green"></span>
+                </div>
+                <div class="browser-url-input">
+                  <i class="ri-lock-line" style="color: var(--accent-emerald);"></i> https://zk-ai.internal/preview
+                </div>
+              </div>
+              <iframe class="sandbox-frame" id="sandbox-iframe"></iframe>
+
+              <!-- Deployment Console Modal -->
+              <div class="deployment-modal" id="deployment-modal">
+                <div class="deploy-status-header">
+                  <span class="status-badge"><i class="ri-checkbox-circle-fill"></i> SSL Edge Active</span>
+                  <button class="btn-icon" style="width:28px; height:28px;" onclick="document.getElementById('deployment-modal').classList.remove('show')">
+                    <i class="ri-close-line"></i>
+                  </button>
+                </div>
+                <div class="deploy-logs" id="deploy-logs-container">
+                  <!-- Build log output streams here -->
+                </div>
+                <div class="deploy-url-box">
+                  <i class="ri-global-line" style="color: var(--accent-cyan);"></i>
+                  <span style="font-size: 0.8rem; color: var(--text-muted);">Deployed Live Production URL:</span>
+                  <span class="deploy-url-text" id="deploy-url-text">Building container...</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PANEL 2: Animated PPT, Math Presentation & 3D Math Studio -->
+      <section class="studio-panel" id="studio-video-ppt">
+        <div class="ppt-studio-container">
+          
+          <!-- Top Control Bar -->
+          <div class="ppt-topbar">
+            <div class="input-group">
+              <i class="ri-slideshow-3-line"></i>
+              <input type="text" id="ppt-prompt-input" placeholder="Prompt PPT topic or Math Problem (e.g. 3D Calculus & Vector Fields, Autonomous AI Cloud)">
+            </div>
+            <button class="btn-primary" id="ppt-generate-btn">
+              <i class="ri-magic-line"></i> Generate PPT Slide Deck
+            </button>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn-primary" id="ppt-add-slide-btn" style="background: rgba(255,255,255,0.1); border: 1px solid var(--border-glass);"><i class="ri-add-line"></i> Add Slide</button>
+              <button class="btn-icon" id="ppt-export-ppt" title="Export PPT Presentation"><i class="ri-file-ppt-2-line"></i></button>
+              <button class="btn-icon" id="ppt-export-video" title="Export Presentation Video"><i class="ri-video-line"></i></button>
+            </div>
+          </div>
+
+          <!-- Main Stage Workspace -->
+          <div class="ppt-workspace">
+            
+            <!-- Left Thumbnails -->
+            <aside class="slides-sidebar" id="slides-sidebar-container">
+              <!-- Rendered by JS -->
+            </aside>
+
+            <!-- Center Presentation Stage & 3D Math Workspace -->
+            <div class="slide-display-area">
+              <div class="presentation-stage" id="presentation-stage">
+                <!-- Rendered by JS -->
+              </div>
+              
+              <!-- 3D Math Surface Viewer Modal/Subpanel -->
+              <div class="math-3d-subpanel" id="math-3d-subpanel">
+                <div class="math-topbar">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <i class="ri-function-line" style="color:var(--accent-cyan);"></i>
+                    <span style="font-weight:700; font-size:0.9rem;">3D Math & Geometry Surface Visualizer</span>
+                  </div>
+                  <div style="display:flex; gap:8px;">
+                    <select id="math-preset-select" class="lang-select-dropdown" style="padding:2px 8px; font-size:0.8rem;">
+                      <option value="sine">Wave Surface z = sin(x)cos(y)</option>
+                      <option value="torus">3D Torus Donut</option>
+                      <option value="saddle">Hyperbolic Paraboloid (Saddle)</option>
+                      <option value="mobius">Möbius Strip</option>
+                      <option value="vector-field">3D Vector Sphere</option>
+                    </select>
+                    <button class="btn-primary" id="math-embed-slide-btn" style="padding:4px 10px; font-size:0.8rem;">
+                      <i class="ri-file-add-line"></i> Embed Snapshot in Slide
+                    </button>
+                  </div>
+                </div>
+                <div class="math-viewport-container">
+                  <div id="math-3d-canvas-container"></div>
+                  <div class="math-formula-box" id="math-formula-box">
+                    \[ z = \sin(x) \cdot \cos(y) \]
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Bottom Presentation Timeline -->
+          <div class="video-timeline-bar">
+            <div class="timeline-controls">
+              <div class="play-buttons">
+                <button class="btn-circle" id="ppt-play-btn"><i class="ri-play-fill" id="ppt-play-icon"></i></button>
+                <span class="time-display" id="ppt-time-display">00:00 / 00:20</span>
+              </div>
+              <div style="font-size: 0.8rem; color: var(--text-muted); display: flex; gap: 16px;">
+                <span><i class="ri-function-line"></i> Interactive 3D Math Engine Enabled</span>
+                <span><i class="ri-mic-line"></i> AI Voiceover Ready</span>
+              </div>
+            </div>
+            <div class="timeline-track">
+              <div class="timeline-progress" id="ppt-timeline-progress">
+                <div class="timeline-handle"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PANEL 3: AI Canva Graphic Design Studio -->
+      <section class="studio-panel" id="studio-canva-studio">
+        <div class="canva-container">
+          
+          <!-- Left Tool Palette -->
+          <aside class="canva-sidebar">
+            <div class="tool-section-title">AI Prompt Design</div>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;">
+              <input type="text" id="canva-prompt-input" placeholder="Prompt banner/poster idea (e.g. Cyberpunk Launch Banner)" style="background:rgba(0,0,0,0.4); border:1px solid var(--border-glass); border-radius:8px; padding:8px 10px; color:#fff; font-size:0.8rem;">
+              <button class="btn-primary" id="canva-gen-prompt-btn" style="width:100%; font-size:0.8rem;">
+                <i class="ri-sparkles-line"></i> Generate Design
+              </button>
+            </div>
+
+            <div class="tool-section-title">Add Elements</div>
+            <div class="tool-grid">
+              <div class="canva-tool-card" id="canva-add-text">
+                <i class="ri-text"></i>
+                <span>Add Text</span>
+              </div>
+              <div class="canva-tool-card" id="canva-add-rect">
+                <i class="ri-checkbox-blank-line"></i>
+                <span>Rectangle</span>
+              </div>
+              <div class="canva-tool-card" id="canva-add-circle">
+                <i class="ri-checkbox-blank-circle-line"></i>
+                <span>Circle</span>
+              </div>
+              <div class="canva-tool-card" id="canva-add-star">
+                <i class="ri-star-line"></i>
+                <span>Star Badge</span>
+              </div>
+            </div>
+
+            <div class="tool-section-title">AI Templates</div>
+            <div class="asset-templates">
+              <div class="template-card" onclick="window.CanvaStudio.loadTemplate('cyberpunk')">
+                <div style="background: linear-gradient(135deg, #8b5cf6, #ec4899); height:100%; display:flex; align-items:center; justify-content:center; padding:10px;">
+                  <span style="font-size:0.75rem; font-weight:700; color:#fff;">Cyberpunk Banner</span>
+                </div>
+                <span class="card-tag">Poster</span>
+              </div>
+              <div class="template-card" onclick="window.CanvaStudio.loadTemplate('neon-sale')">
+                <div style="background: linear-gradient(135deg, #06b6d4, #10b981); height:100%; display:flex; align-items:center; justify-content:center; padding:10px;">
+                  <span style="font-size:0.75rem; font-weight:700; color:#fff;">Neon Tech Sale</span>
+                </div>
+                <span class="card-tag">Social</span>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Center Workspace -->
+          <div class="canva-workspace-wrapper">
+            <div class="canva-toolbar">
+              <div class="tool-prop">
+                <span>Color:</span>
+                <input type="color" id="canva-color-picker" value="#ec4899" style="background:none; border:none; width:30px; height:30px; cursor:pointer;">
+              </div>
+              <button class="btn-primary" id="canva-export-btn">
+                <i class="ri-download-2-line"></i> Export PNG
+              </button>
+              <button class="btn-icon" id="canva-clear-btn" title="Clear Canvas">
+                <i class="ri-delete-bin-line"></i>
+              </button>
+            </div>
+
+            <div class="canvas-viewport">
+              <canvas id="graphic-canvas"></canvas>
+            </div>
+          </div>
+
+          <!-- Right Layers Panel -->
+          <aside class="layers-panel">
+            <div class="tool-section-title">Layers</div>
+            <div id="canva-layers-list">
+              <!-- Rendered by JS -->
+            </div>
+          </aside>
+
+        </div>
+      </section>
+
+      <!-- PANEL 4: PDF & Word Document Editor / Creator Studio -->
+      <section class="studio-panel" id="studio-doc-studio">
+        <div class="doc-container">
+          
+          <!-- Doc Toolbar -->
+          <div class="doc-toolbar">
+            <div class="input-group" style="max-width: 400px;">
+              <i class="ri-file-text-line"></i>
+              <input type="text" id="doc-title-input" value="ZK-AI-Project-Report.docx">
+            </div>
+            
+            <div class="doc-format-btns">
+              <button class="btn-icon" id="doc-btn-bold" title="Bold"><i class="ri-bold"></i></button>
+              <button class="btn-icon" id="doc-btn-italic" title="Italic"><i class="ri-italic"></i></button>
+              <button class="btn-icon" id="doc-btn-h1" title="Heading 1"><i class="ri-h-1"></i></button>
+              <button class="btn-icon" id="doc-btn-h2" title="Heading 2"><i class="ri-h-2"></i></button>
+              <button class="btn-icon" id="doc-btn-ul" title="Bullet List"><i class="ri-list-unordered"></i></button>
+              <button class="btn-icon" id="doc-btn-code" title="Code Block"><i class="ri-code-line"></i></button>
+            </div>
+
+            <div style="display: flex; gap: 8px;">
+              <button class="btn-primary" id="doc-gen-ai-btn">
+                <i class="ri-sparkles-line"></i> AI Draft Doc
+              </button>
+              <button class="btn-primary" id="doc-export-pdf" style="background: linear-gradient(135deg, #ef4444, #f97316);">
+                <i class="ri-file-pdf-line"></i> Export PDF
+              </button>
+              <button class="btn-primary" id="doc-export-word" style="background: linear-gradient(135deg, #3b82f6, #6366f1);">
+                <i class="ri-file-word-line"></i> Download Word (.docx)
+              </button>
+            </div>
+          </div>
+
+          <!-- Document Editor Workspace -->
+          <div class="doc-workspace">
+            <div class="doc-paper" id="doc-editor" contenteditable="true" spellcheck="false">
+              <h1>ZK AI Project Report & Technical Specification</h1>
+              <p>Welcome to <strong>ZK AI Document Studio</strong>. You can type, format, generate content with AI, and export clean PDF and Word documents instantly.</p>
+              <h2>Key System Highlights</h2>
+              <ul>
+                <li>Integrated Web App & Web Game sandbox with live deployment preview</li>
+                <li>Interactive 3D Math Surface visualizer & LaTeX equation solver</li>
+                <li>Canva-style Graphic Design Canvas with prompt generation</li>
+                <li>API Endpoint Creator & dynamic testing suite</li>
+              </ul>
+              <h2>Code Sample</h2>
+              <pre><code>// ZK AI Engine Initialization
+const zkEngine = new ZKAIStudio({
+  mode: 'intelligent',
+  aiProvider: 'OpenAI + Fallback'
+});
+console.log('ZK AI Ready!');</code></pre>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PANEL 5: API Creator & Tester Studio -->
+      <section class="studio-panel" id="studio-api-creator">
+        <div class="api-container">
+          
+          <div class="api-header">
+            <div class="api-title-group">
+              <i class="ri-plug-line" style="color:var(--accent-cyan); font-size:1.5rem;"></i>
+              <div>
+                <h2 style="font-family: var(--font-heading); font-size: 1.2rem;">API Creator & Response Sandbox</h2>
+                <p style="font-size: 0.8rem; color: var(--text-muted);">Design API endpoints, test request payloads, simulate mock JSON responses, and generate client/server code</p>
+              </div>
+            </div>
+            <button class="btn-primary" id="api-gen-route-btn">
+              <i class="ri-sparkles-line"></i> AI Generate API Spec
+            </button>
+          </div>
+
+          <div class="api-grid">
+            
+            <!-- Request Designer Column -->
+            <div class="api-card">
+              <div class="card-title">Endpoint Configuration</div>
+              
+              <div class="api-url-bar">
+                <select id="api-method-select" class="lang-select-dropdown" style="max-width:110px;">
+                  <option value="GET">GET</option>
+                  <option value="POST">POST</option>
+                  <option value="PUT">PUT</option>
+                  <option value="DELETE">DELETE</option>
+                </select>
+                <input type="text" id="api-endpoint-path" value="/api/v1/user/data" style="flex:1; background:rgba(0,0,0,0.4); border:1px solid var(--border-glass); padding:8px 12px; border-radius:8px; color:#fff; font-family:var(--font-mono); font-size:0.85rem;">
+                <button class="btn-primary" id="api-send-test-btn">Send Request</button>
+              </div>
+
+              <div class="section-subtitle">Request Body (JSON)</div>
+              <textarea class="code-textarea" id="api-request-body" style="height:140px; font-family:var(--font-mono); font-size:0.8rem;">{
+  "username": "zk_creator",
+  "role": "admin",
+  "action": "generate_report"
+}</textarea>
+            </div>
+
+            <!-- Response & Code Generator Column -->
+            <div class="api-card">
+              <div class="card-title">Mock Response Output & Generated Code</div>
+              
+              <div class="file-tabs">
+                <div class="file-tab active" id="tab-api-response">Response JSON</div>
+                <div class="file-tab" id="tab-api-express">Node.js Express</div>
+                <div class="file-tab" id="tab-api-python">Python FastAPI</div>
+                <div class="file-tab" id="tab-api-fetch">Client Fetch</div>
+              </div>
+
+              <textarea class="code-textarea" id="api-response-output" readonly style="height:200px; font-family:var(--font-mono); font-size:0.8rem;"></textarea>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PANEL 6: AI Multilingual Translator -->
+      <section class="studio-panel" id="studio-translator">
+        <div class="translator-container">
+          
+          <div class="translator-header">
+            <div class="translator-title-group">
+              <i class="ri-translate-2"></i>
+              <div>
+                <div class="translator-title">AI Multilingual Translator</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">Instant neural translation, voice pronunciation & presentation deck translation</div>
+              </div>
+            </div>
+            <button class="btn-primary" id="translator-action-btn">
+              <i class="ri-sparkles-line"></i> Translate Now
+            </button>
+          </div>
+
+          <div class="translator-grid">
+            
+            <!-- Source Text Box -->
+            <div class="translate-box">
+              <div class="translate-box-header">
+                <span>Source Text</span>
+                <select class="lang-select-dropdown" id="translator-src-lang"></select>
+              </div>
+              <textarea class="translate-textarea" id="translator-src-text" placeholder="Type or paste text to translate..."></textarea>
+              <div class="translate-box-footer">
+                <span class="char-count" id="translator-char-count">0 / 5000 characters</span>
+              </div>
+            </div>
+
+            <!-- Swap Column -->
+            <div class="swap-col">
+              <button class="btn-swap" id="translator-swap-btn" title="Swap Languages">
+                <i class="ri-arrow-left-right-line"></i>
+              </button>
+            </div>
+
+            <!-- Target Translation Box -->
+            <div class="translate-box">
+              <div class="translate-box-header">
+                <span>Translation Output</span>
+                <select class="lang-select-dropdown" id="translator-target-lang"></select>
+              </div>
+              <textarea class="translate-textarea" id="translator-target-text" readonly placeholder="Translation will appear here..."></textarea>
+              <div class="translate-box-footer">
+                <div style="display:flex; gap:8px;">
+                  <button class="btn-icon" style="width:32px; height:32px; font-size:0.9rem;" id="translator-copy-btn" title="Copy Translation"><i class="ri-file-copy-line"></i></button>
+                  <button class="btn-icon" style="width:32px; height:32px; font-size:0.9rem;" id="translator-speak-btn" title="Listen Audio Pronunciation"><i class="ri-volume-up-line"></i></button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PANEL 7: HTML Data Sheet & Spreadsheet Studio -->
+      <section class="studio-panel" id="studio-data-sheet">
+        <div class="sheet-container">
+          
+          <div class="sheet-toolbar">
+            <div class="input-group" style="max-width: 500px;">
+              <i class="ri-table-line"></i>
+              <input type="text" id="sheet-prompt-input" placeholder="Prompt data sheet topic (e.g. Cloud Performance Metrics)">
+            </div>
+            <button class="btn-primary" id="sheet-gen-btn">
+              <i class="ri-magic-line"></i> Generate Data Sheet
+            </button>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn-primary" id="sheet-add-row" style="background: rgba(255,255,255,0.1); border: 1px solid var(--border-glass);"><i class="ri-add-line"></i> Add Row</button>
+              <button class="btn-primary" id="sheet-export-csv"><i class="ri-download-2-line"></i> Export CSV</button>
+            </div>
+          </div>
+
+          <div class="sheet-workspace">
+            <div class="metrics-row">
+              <div class="metric-card">
+                <span class="metric-title">Active Records</span>
+                <span class="metric-val" id="sheet-total-count">5 Data Records</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-title">Avg Quality Score</span>
+                <span class="metric-val" style="color:var(--accent-emerald);">9.8 / 10</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-title">Compilation</span>
+                <span class="metric-val" style="color:var(--accent-pink);">Instant 0ms</span>
+              </div>
+            </div>
+
+            <div class="data-table-wrapper">
+              <table class="data-table">
+                <thead id="sheet-table-header"></thead>
+                <tbody id="sheet-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PANEL 8: Hackathon Suite & Deployment Guide -->
+      <section class="studio-panel" id="studio-hackathon">
+        <div class="hackathon-container">
+          
+          <div class="hackathon-banner">
+            <div class="banner-left">
+              <div class="banner-icon"><i class="ri-trophy-line"></i></div>
+              <div>
+                <h2 style="font-family: var(--font-heading); font-size: 1.3rem;">Hackathon Winner Suite & Deployment Guide</h2>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Pitch timer, README generator, and step-by-step deployment instructions for Render, Netlify & Vercel</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+              <button class="btn-primary" onclick="window.HackathonStudio.generateHackathonPitchDeck()">
+                <i class="ri-slideshow-3-line"></i> 5-Slide Pitch Deck
+              </button>
+            </div>
+          </div>
+
+          <div class="hackathon-grid">
+            
+            <!-- Pitch Timer Card -->
+            <div class="pitch-timer-card">
+              <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">
+                <i class="ri-timer-flash-line" style="color: var(--accent-pink);"></i> Live Pitch Clock
+              </div>
+              <div class="timer-clock" id="pitch-timer-clock">03:00</div>
+              <div class="timer-btns">
+                <button class="btn-circle" id="hackathon-timer-start"><i class="ri-play-fill" id="timer-start-icon"></i></button>
+                <button class="btn-icon" id="hackathon-timer-reset" title="Reset Timer"><i class="ri-refresh-line"></i></button>
+              </div>
+              <div style="display: flex; gap: 8px; margin-top: 4px;">
+                <button class="quick-chip" id="hackathon-set-3m">3 Min Pitch</button>
+                <button class="quick-chip" id="hackathon-set-5m">5 Min Pitch</button>
+              </div>
+            </div>
+
+            <!-- Deployment Guide Card -->
+            <div class="hackathon-main-card">
+              <div class="section-head">
+                <span class="head-title"><i class="ri-cloud-line" style="color: var(--accent-cyan);"></i> How to Deploy ZK AI & Web Apps</span>
+              </div>
+              <div style="line-height: 1.6; font-size: 0.85rem; color: var(--text-muted);">
+                <p><strong style="color:#fff;">1. Deploying on Render (Free Web Service):</strong></p>
+                <ul style="margin-left: 20px; margin-bottom: 10px;">
+                  <li>Push your code to GitHub repository: <code>https://github.com/zehaanKhan18/zk-ai</code></li>
+                  <li>Log in to <strong style="color:#fff;">render.com</strong>, click <strong style="color:#fff;">New + Static Site</strong></li>
+                  <li>Connect your GitHub repo, set build directory to <code>./</code>, and click <strong style="color:#fff;">Deploy Static Site</strong>!</li>
+                </ul>
+
+                <p><strong style="color:#fff;">2. Deploying on Vercel or Netlify:</strong></p>
+                <ul style="margin-left: 20px; margin-bottom: 10px;">
+                  <li>Click <strong style="color:#fff;">Download HTML</strong> in Web Builder or import your repo into Vercel/Netlify dashboard for instant automatic deployment with SSL edge domain.</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Floating ZK Assistant Drawer -->
+      <aside class="ai-copilot-drawer collapsed" id="ai-copilot-drawer">
+        <div class="copilot-header">
+          <div class="copilot-title">
+            <i class="ri-sparkles-fill" style="color: var(--accent-pink);"></i>
+            <span>ZK Assistant</span>
+            <span class="copilot-badge">AI Active</span>
+          </div>
+          <button class="btn-icon" style="width: 28px; height: 28px;" id="copilot-close-btn">
+            <i class="ri-close-line"></i>
+          </button>
+        </div>
+
+        <div class="chat-messages" id="chat-messages-container">
+          <div class="msg ai">
+            <div class="msg-avatar"><i class="ri-sparkles-fill"></i></div>
+            <div class="msg-bubble">
+              Hi! I'm your <strong>ZK AI Assistant</strong>. I can create slide decks, render 3D math surfaces, design Canva graphics, write & deploy web games, draft PDF/Word documents, or build API endpoints. How can I help you today?
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-input-area">
+          <div class="quick-prompts">
+            <button class="quick-chip" data-prompt="Build a Neon Racer web game">🎮 Build Neon Racer</button>
+            <button class="quick-chip" data-prompt="Create a 3D math calculus PPT deck">📊 3D Math PPT</button>
+            <button class="quick-chip" data-prompt="Design a tech poster in Canva">🎨 Design Canva Poster</button>
+          </div>
+          <div class="chat-input-box">
+            <input type="text" id="copilot-input" placeholder="Ask ZK AI Assistant anything...">
+            <button class="send-btn" id="copilot-send-btn"><i class="ri-send-plane-fill"></i></button>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+
+    <!-- OpenAI Settings Modal -->
+    <div class="deployment-modal" id="openai-settings-modal" style="max-width:500px; margin:auto; top:20%; left:0; right:0;">
+      <div class="deploy-status-header">
+        <span style="font-weight:700; font-size:1rem; color:#fff;"><i class="ri-key-2-line" style="color:var(--accent-pink);"></i> OpenAI API Configuration</span>
+        <button class="btn-icon" style="width:28px; height:28px;" onclick="document.getElementById('openai-settings-modal').classList.remove('show')">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+      <div style="padding:16px; display:flex; flex-direction:column; gap:12px;">
+        <label style="font-size:0.8rem; color:var(--text-muted);">OpenAI API Key (Optional — saved securely in localStorage):</label>
+        <input type="password" id="openai-api-key-input" placeholder="sk-..." style="background:rgba(0,0,0,0.5); border:1px solid var(--border-glass); padding:10px; border-radius:8px; color:#fff; font-family:var(--font-mono); font-size:0.85rem;">
+        
+        <div style="font-size:0.75rem; color:var(--accent-emerald);">
+          <i class="ri-checkbox-circle-line"></i> Offline Smart AI Fallback active when no API key is set.
+        </div>
+
+        <button class="btn-primary" id="save-openai-key-btn" style="margin-top:8px;">
+          <i class="ri-save-line"></i> Save API Key
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Bar -->
+    <nav class="mobile-nav">
+      <button class="mobile-nav-btn active" data-tab="web-builder">
+        <i class="ri-code-s-slash-line"></i>
+        <span>Web/Game</span>
+      </button>
+      <button class="mobile-nav-btn" data-tab="video-ppt">
+        <i class="ri-slideshow-3-line"></i>
+        <span>PPT/Math</span>
+      </button>
+      <button class="mobile-nav-btn" data-tab="canva-studio">
+        <i class="ri-palette-line"></i>
+        <span>Canva</span>
+      </button>
+      <button class="mobile-nav-btn" data-tab="doc-studio">
+        <i class="ri-file-text-line"></i>
+        <span>Docs</span>
+      </button>
+      <button class="mobile-nav-btn" data-tab="api-creator">
+        <i class="ri-plug-line"></i>
+        <span>API</span>
+      </button>
+      <button class="mobile-nav-btn" data-tab="copilot">
+        <i class="ri-robot-2-line"></i>
+        <span>Assistant</span>
+      </button>
+    </nav>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/ai-engine.js"></script>
+  <script src="js/math-3d-studio.js"></script>
+  <script src="js/doc-studio.js"></script>
+  <script src="js/api-creator-studio.js"></script>
+  <script src="js/ppt-video-studio.js"></script>
+  <script src="js/web-builder-studio.js"></script>
+  <script src="js/canva-studio.js"></script>
+  <script src="js/translator-studio.js"></script>
+  <script src="js/data-sheet-studio.js"></script>
+  <script src="js/hackathon-studio.js"></script>
+  <script src="js/copilot.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
